@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: payments-sync
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: ADMIN_UID
+        value: LbDfEa2mxuagkf5AsFAeyLHL63m2
+      - key: DATABASE_URL
+        fromDatabase:
+          name: payments-db
+          property: connectionString
+databases:
+  - name: payments-db
+    plan: free
